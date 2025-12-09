@@ -2,14 +2,25 @@
 <idea-plugin>
     <id>com.github.taraksutharmitigata.graphui</id>
     <name>graphUi</name>
-    <vendor>taraksuthar-mitigata</vendor>
+    <vendor email="taraksuthar1999@gmail.com" url="https://github.com/taraksuthar-mitigata/graphUi" >taraksuthar</vendor>
+    <description><![CDATA[
+        Helps Visualize Graph in day to day problem solving.
+        Visualize graphs from edges.
+    ]]></description>
 
-    <depends>com.intellij.modules.platform</depends>
+    <change-notes><![CDATA[
+        Initial release with basic graph visualization features.
+    ]]></change-notes>
+    <version>0.0.1</version>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.taraksutharmitigata.graphui.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.taraksutharmitigata.graphui.startup.MyProjectActivity" />
+        <toolWindow id="Graph Visualizer"
+                    factoryClass="com.tarak.graphui.GraphToolWindowFactory"
+                    anchor="right"
+                    canCloseContent="false"
+                    icon = "/META-INF/pluginIcon.svg"/>
     </extensions>
 </idea-plugin>
