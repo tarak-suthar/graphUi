@@ -3,10 +3,9 @@
     <id>com.github.taraksutharmitigata.graphui</id>
     <name>graphUi</name>
     <vendor email="taraksuthar1999@gmail.com" url="https://github.com/taraksuthar-mitigata/graphUi" >taraksuthar</vendor>
-    <description><![CDATA[
-        Helps Visualize Graph in day to day problem solving.
-        Visualize graphs from edges.
-    ]]></description>
+    <description>
+        The Graph Visualizer plugin for IntelliJ IDEA allows you to quickly visualize graphs by simply providing the edges as input. No need to manually draw graphs anymore! This plugin instantly generates a graphical representation of your graph structure, making it ideal for algorithm visualizations, data structures, or any project requiring quick graph insights. Integrated seamlessly within IntelliJ, it enhances your development workflow by visualizing complex relationships effortlessly.
+    </description>
 
     <change-notes><![CDATA[
         Initial release with basic graph visualization features.
