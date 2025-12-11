@@ -67,7 +67,6 @@ public class GraphCanvas extends JPanel {
             }
         }
 
-        // weights on edges can be added here if needed
         // draw edge weights
         g2.setColor(Color.BLUE);
         Font originalFont = g2.getFont();
@@ -76,6 +75,10 @@ public class GraphCanvas extends JPanel {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 if (i == j) continue;
+
+                // for undirected graphs, only draw weight once per edge pair
+                if (!directed && j <= i) continue;
+
                 if (matrix[i][j] != 0) {
                     Point from = points[i];
                     Point to = points[j];
@@ -105,9 +108,6 @@ public class GraphCanvas extends JPanel {
 
                     g2.setColor(Color.BLUE);
                     g2.drawString(weight, textX - textWidth/2, textY);
-
-                    // for undirected graphs, only draw weight once
-                    if (!directed && j <= i) continue;
                 }
             }
         }

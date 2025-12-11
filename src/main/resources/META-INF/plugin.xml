@@ -8,9 +8,9 @@
     </description>
 
     <change-notes><![CDATA[
-        Initial release with basic graph visualization features.
+        With input validations & consistent input definition checks.
     ]]></change-notes>
-    <version>0.0.1</version>
+    <version>0.0.3</version>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
     <depends>com.intellij.modules.platform</depends>

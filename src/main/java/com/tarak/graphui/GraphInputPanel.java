@@ -59,11 +59,18 @@ public class GraphInputPanel extends JPanel {
         }
 
         text = text.trim();
-
+        // Remove all whitespace characters (spaces, tabs, newlines, etc.)
+        text = text.replaceAll("\\s+", "");
+        if(text.length() > 400) {
+            JOptionPane.showMessageDialog(this,
+                    "Input too long. Currently support for long inputs is unavailable.",
+                    "Input Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
         // Validate format: must match [num,num] or [num,num,num] patterns separated by commas
-        // Pattern allows optional spaces around numbers and commas
-        String pattern = "^\\s*\\[\\s*\\d+\\s*,\\s*\\d+\\s*(,\\s*\\d+\\s*)?\\]" +
-                "(\\s*,\\s*\\[\\s*\\d+\\s*,\\s*\\d+\\s*(,\\s*\\d+\\s*)?\\])*\\s*$";
+        // Pattern allows optional spaces around numbers and commas, and optional trailing comma
+        String pattern = "^\\[\\d+,\\d+(,\\d+)?\\](,\\[\\d+,\\d+(,\\d+)?\\])*(,)?$";
 
         if (!text.matches(pattern)) {
             JOptionPane.showMessageDialog(this,
@@ -77,15 +84,41 @@ public class GraphInputPanel extends JPanel {
             List<List<Integer>> edges = new ArrayList<>();
 
             List<String> A = splitBracketGroups(text);
+            Boolean hasWeights = null;
             for (String edge : A) {
                 edge = edge.replace("[", "").replace("]", "");
                 String[] nodes = edge.split(",");
                 int from = Integer.parseInt(nodes[0].trim());
                 int to = Integer.parseInt(nodes[1].trim());
                 if (nodes.length == 3) {
+                    if(hasWeights != null && !hasWeights) {
+                        JOptionPane.showMessageDialog(this,
+                                "Inconsistent edge definitions: some edges have weights while others do not.",
+                                "Input Error",
+                                JOptionPane.ERROR_MESSAGE);
+                        return null;
+                    }
                     int weight = Integer.parseInt(nodes[2].trim());
+                    if(weight <= 0) {
+                        JOptionPane.showMessageDialog(this,
+                                "Edge weights must be positive integers.",
+                                "Input Error",
+                                JOptionPane.ERROR_MESSAGE);
+                        return null;
+                    }
                     edges.add(List.of(from, to, weight));
-                } else edges.add(List.of(from, to));
+                    hasWeights = true;
+                } else {
+                    if(hasWeights != null && hasWeights) {
+                        JOptionPane.showMessageDialog(this,
+                                "Inconsistent edge definitions: some edges have weights while others do not.",
+                                "Input Error",
+                                JOptionPane.ERROR_MESSAGE);
+                        return null;
+                    }
+                    edges.add(List.of(from, to));
+                    hasWeights = false;
+                }
             }
 
             int maxNode = -1;
