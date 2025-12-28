@@ -121,9 +121,43 @@ public class GraphInputPanel extends JPanel {
                 }
             }
 
+//            int maxNode = -1;
+//            for (List<Integer> edge : edges) {
+//                maxNode = Math.max(maxNode, Math.max(edge.get(0), edge.get(1)));
+//            }
+
+            // Find min and max nodes
+            int minNode = Integer.MAX_VALUE;
             int maxNode = -1;
+            java.util.Set<Integer> uniqueNodes = new java.util.HashSet<>();
+
             for (List<Integer> edge : edges) {
-                maxNode = Math.max(maxNode, Math.max(edge.get(0), edge.get(1)));
+                int from = edge.get(0);
+                int to = edge.get(1);
+                minNode = Math.min(minNode, Math.min(from, to));
+                maxNode = Math.max(maxNode, Math.max(from, to));
+                uniqueNodes.add(from);
+                uniqueNodes.add(to);
+            }
+
+            // Validate nodes start from 0 or 1
+            if (minNode != 0 && minNode != 1) {
+                JOptionPane.showMessageDialog(this,
+                        "Node indices must start from 0 or 1. Found minimum node: " + minNode,
+                        "Input Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return null;
+            }
+
+            // Validate nodes are continuous (no gaps)
+            int expectedNodeCount = maxNode - minNode + 1;
+            if (uniqueNodes.size() < expectedNodeCount - 3 || uniqueNodes.size() > expectedNodeCount) {
+                JOptionPane.showMessageDialog(this,
+                        "Node indices must be continuous with no gaps. Expected at least " + (expectedNodeCount - 3)+
+                                " nodes from " + minNode + " to " + maxNode + ", but found " + uniqueNodes.size() + " unique nodes.",
+                        "Input Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return null;
             }
 
             int[][] matrix = new int[maxNode + 1][maxNode + 1];
@@ -143,6 +177,7 @@ public class GraphInputPanel extends JPanel {
                     matrix[to][from] = 1;
                 }
             }
+
             return matrix;
 
         } catch (Exception e) {

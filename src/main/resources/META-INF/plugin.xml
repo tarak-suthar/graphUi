@@ -8,9 +8,9 @@
     </description>
 
     <change-notes><![CDATA[
-        With input validations & consistent input definition checks.
+        Added checks around continuity of nodes and minimum node values.
     ]]></change-notes>
-    <version>0.0.3</version>
+    <version>0.0.4</version>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
     <depends>com.intellij.modules.platform</depends>
